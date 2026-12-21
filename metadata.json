@@ -1,0 +1,6 @@
+{
+  "name": "Tesla India Catalogue",
+  "description": "Explore Tesla cars in India including Model Y Premium RWD and Model Y L Premium AWD prices, WLTP range, specs, Supercharger charging speeds, and upcoming global models.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

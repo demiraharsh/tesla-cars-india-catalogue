@@ -1,0 +1,221 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@theme inline {
+  --color-tesla-red: #E82127;
+  --color-primary: #C00015;
+  --color-on-primary: #FFFFFF;
+  --color-primary-container: #E82127;
+  --color-secondary: #272A2E;
+  --color-on-secondary: #E1E2E8;
+  --color-tertiary: #8ACEFF;
+  --color-on-tertiary: #00344E;
+  --color-background: #111418;
+  --color-surface: #111418;
+  --color-surface-lowest: #0B0E12;
+  --color-surface-low: #191C20;
+  --color-surface-card: #1D2024;
+  --color-surface-high: #272A2E;
+  --color-surface-highest: #323539;
+  --color-on-surface: #FFFFFF;
+  --color-on-surface-variant: #A9ABB1;
+  --color-outline: #5C5E63;
+  --color-outline-variant: #2E3135;
+  --color-success: #4ADE80;
+  --color-error: #FFB4AB;
+
+  --font-display: var(--font-outfit), system-ui, sans-serif;
+  --font-body: var(--font-dm-sans), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #111418;
+    color: #FFFFFF;
+  }
+
+  body {
+    background-color: #111418;
+    color: #FFFFFF;
+    font-family: var(--font-dm-sans), system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-outfit), system-ui, sans-serif;
+  }
+
+  ::selection {
+    background-color: rgba(232, 33, 39, 0.35);
+    color: #FFFFFF;
+  }
+}
+
+/* Shine sweep + scale hover effect for launch CTAs */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+  transform: translateZ(0);
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-shine::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%) skewX(-18deg);
+  transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.btn-shine:hover::before {
+  transform: translateX(130%) skewX(-18deg);
+}
+
+.btn-shine:hover {
+  transform: scale(1.03);
+}
+
+.btn-shine:active {
+  transform: scale(0.985);
+}
+
+/* Infinite marquee strip (compositor-only transform) */
+@keyframes marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+  will-change: transform;
+}
+
+.marquee-wrap:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* Hero slow zoom & headlight pulse */
+@keyframes hero-ken-burns {
+  0% {
+    transform: scale(1.09) translate3d(2%, 0, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.animate-hero-zoom {
+  animation: hero-ken-burns 4.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform;
+}
+
+@keyframes headlight-glow {
+  0%, 100% {
+    opacity: 0.48;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scale(1.08);
+  }
+}
+
+.animate-headlight-left {
+  animation: headlight-glow 3.8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-headlight-right {
+  animation: headlight-glow 3.8s ease-in-out 0.25s infinite;
+  will-change: transform, opacity;
+}
+
+/* Electric beam sweep on hero frame */
+@keyframes beam-sweep {
+  0% {
+    transform: translateX(-110%);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translateX(130%);
+    opacity: 0;
+  }
+}
+
+.animate-beam-sweep {
+  animation: beam-sweep 5.5s ease-in-out 1.2s infinite;
+  will-change: transform, opacity;
+}
+
+/* Ambient electric spark rise (pure CSS, zero JS layout cost) */
+@keyframes spark-float {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.8);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.7;
+  }
+  80% {
+    opacity: 0.4;
+  }
+  100% {
+    transform: translate3d(var(--spark-drift, 18px), -110vh, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+.spark-particle {
+  position: absolute;
+  bottom: -16px;
+  border-radius: 9999px;
+  animation: spark-float var(--spark-duration, 16s) linear var(--spark-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+/* Smooth reduced motion respect */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-marquee,
+  .animate-hero-zoom,
+  .animate-headlight-left,
+  .animate-headlight-right,
+  .animate-beam-sweep,
+  .spark-particle {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .btn-shine::before {
+    display: none;
+  }
+
+  .btn-shine:hover,
+  .btn-shine:active {
+    transform: none;
+  }
+}
